@@ -4,8 +4,18 @@ import authRoutes from "./routes/authRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
 import { errorHandler } from "./middleware/errorMiddleware.js";
 import { notFound } from "./middleware/notFoundMiddleware.js";
+import helmet from "helmet";
 
 const app = express();
+
+// Security middleware
+app.use(helmet());
+
+// Request body limits
+app.use(express.json({ limit: "10kb" }));
+app.use(express.urlencoded({ extended: true, limit: "10kb" }));
+
+app.use(cors());
 
 // Middleware
 app.use(cors());
