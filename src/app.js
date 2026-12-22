@@ -2,7 +2,8 @@ import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
-
+import { errorHandler } from "./middleware/errorMiddleware.js";
+import { notFound } from "./middleware/notFoundMiddleware.js";
 
 const app = express();
 
@@ -32,12 +33,7 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/students", studentRoutes);
 
-// 404 Handler
-app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: "API route not found",
-    });
-});
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
